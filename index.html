@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Clock</title>
+  </head>
+  <body class="h-dvh w-full flex items-center justify-center">
+    <div
+
+      x-data="{
+          date: new Date(),
+          get hrs() { return this.date.getHours() },
+          get mins() { return this.date.getMinutes() },
+          get secs() { return this.date.getSeconds() },
+
+          get hours() { return (this.hrs % 12) * 30 + this.mins * 0.5 - 90 },
+          get minutes() { return this.mins * 6 + this.secs * 0.1 - 90 },
+          get seconds() { return this.secs * 6 - 90 },
+
+          init() {
+            setInterval(() => this.date = new Date(), 1000)
+          }
+        }"
+
+    >
+      <div class="relative">
+        <div
+          :style="'rotate:' + hours +'deg'"
+          class="origin-left absolute ml-8 mt-4"
+        >
+          <div class="bg-black w-40 h-8 rounded-r-full"></div>    
+        </div>
+
+        <div
+          :style="'rotate:' + minutes +'deg'"
+          class="origin-left z-10 absolute ml-8 mt-5"
+        >
+          <div class="bg-indigo-500 w-48 h-6 rounded-r-full"></div>
+       </div>
+
+        <div
+          :style="'rotate:' + seconds +'deg'"
+          class="origin-left z-20 absolute ml-8 mt-6"
+        >
+            <div class="bg-green-500 w-56 h-4 rounded-r-full"></div>
+        </div>
+
+        <div class="size-16 bg-orange-500 rounded-full absolute z-30"></div>
+      
+      </div>
+
+  </body>
+</html>
