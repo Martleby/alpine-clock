@@ -11,7 +11,7 @@
     <title>Clock</title>
   </head>
   <body class="h-dvh w-full flex items-center justify-center">
-    <div
+    <div class="size-96 relative"
 
       x-data="{
           date: new Date(),
@@ -29,7 +29,7 @@
         }"
 
     >
-      <div class="relative">
+      <div class="relative inset-x-40 inset-y-40">
         <div
           :style="'rotate:' + hours +'deg'"
           class="origin-left absolute ml-8 mt-4"
